@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Ensure the app root fills the viewport and prevent unwanted horizontal scrolling */
+html, body, #root {
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	overflow-x: hidden; /* prevent horizontal scroll */
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	background-color: theme(colors.zinc[800]);
+	color: #fff;
+	overflow-y: hidden; /* disable page scroll; posts container will handle scrolling */
+}
+
+/* Custom scrollbar styling */
+/* Firefox */
+* {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(250,204,21,0.85) rgba(15,23,42,0.6);
+}
+
+/* WebKit (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: rgba(15,23,42,0.6);
+	border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+	background: rgba(250,204,21,0.85);
+	border-radius: 9999px;
+	border: 2px solid rgba(15,23,42,0.6);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: rgba(250,204,21,1);
+}

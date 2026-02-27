@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        color: white;
+        /* height: 100vh; */
+        font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+        background-image: url("https://images.unsplash.com/photo-1687560466164-1eeddb3b119b?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bW9kZXJuJTIwYmFja2dyb3VuZHxlbnwwfHwwfHx8MA%3D%3D");
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+      img {
+        width: 50px;
+      }
+      .box {
+        backdrop-filter: blur(50px);
+        border-radius: 10px;
+        box-shadow: 0 0 10px white inset, 0 0 10px black;
+        /* background: linear-gradient(
+          to bottom right,
+          rgb(100, 12, 148),
+          rgb(0, 0, 0)
+        ); */
+        display: flex;
+        flex-direction: column;
+        gap: 2vmin;
+        padding: 2em;
+        border: 2px solid;
+      }
+      .proj {
+        display: flex;
+        justify-content: center;
+      }
+      label {
+        box-shadow: 0 0 10px white inset, 0 0 10px black;
+        font-size: 2em;
+        margin-bottom: 1em;
+        background: linear-gradient(rgb(89, 6, 6), rgb(0, 0, 0));
+        border-radius: 10px;
+        text-align: center;
+        font-weight: bolder;
+        padding: 15px;
+      }
+      input {
+        border-radius: 10px;
+        height: 3em;
+        width: 15em;
+        font-size: 15px;
+        text-indent: 10px;
+        transition: 0.3s all ease-in-out;
+        outline: none;
+        border: 3px solid red;
+        background-color: black;
+        color: white;
+        box-sizing: border-box;
+      }
+      input:focus {
+        color: rgb(255, 255, 255);
+        font-weight: bolder;
+        width: 20em;
+        font-size: 20px;
+        border: 3px solid rgb(0, 255, 251);
+        box-shadow: 0 0 10px rgb(230, 0, 255);
+      }
+      .input {
+        display: flex;
+        gap: 5px;
+        flex-direction: column;
+      }
+      .input span {
+        font-size: 1.5em;
+      }
+      .inputs2 {
+        display: flex;
+        gap: 5em;
+        margin-top: 2em;
+        justify-content: center;
+      }
+      .inputs2 img {
+        filter: invert();
+      }
+      select {
+        background-color: rgb(255, 255, 255);
+        font-size: 20px;
+        padding: 10px;
+        border-radius: 10px;
+        transition: 0.2s;
+        font-weight: bolder;
+        border: none;
+        box-shadow: 0 0 20px;
+      }
+      .ans {
+        backdrop-filter: blur(50px);
+        /* background: linear-gradient(to bottom right, red, blue); */
+        border: 3px solid white;
+        height: 4em;
+        overflow-y: scroll;
+        border-radius: 10px;
+        display: flex;
+        color: rgb(255, 255, 255);
+        box-shadow: 0 0 10px white inset;
+        align-items: center;
+        text-indent: 20px;
+        font-size:20px;
+        font-weight: bolder;
+        margin: auto;
+        width: 45vmin;
+        padding: 10px;
+      }
+      .convert {
+        display: flex;
+        justify-content: center;
+        margin-top: 3em;
+      }
+      .convert button {
+        font-size: 2em;
+        height: 2em;
+        width: 6em;
+        font-weight: bolder;
+        background: linear-gradient(
+          to bottom right,
+          rgb(0, 217, 241),
+          rgb(0, 1, 19)
+        );
+        border-radius: 10px;
+        transition: 0.3s all ease;
+        color: white;
+        box-shadow: 0 0 10px rgb(0, 0, 0);
+        margin-bottom: 1em;
+      }
+      button:hover {
+        transform: scale(1.09);
+        border: 3px solid white;
+        box-shadow: 0 0 10px rgb(0, 255, 42) inset;
+      }
+      @media screen and (max-width: 455px) {
+        .inputs2 {
+          display: flex;
+          flex-direction: column;
+          gap: 40px;
+        }
+        .se,
+        .mid {
+          display: flex;
+          justify-content: center;
+        }
+        body {
+          width: 100vw;
+          height: 100vh;
+          background-size: cover;
+          margin: 0;
+          padding: 0;
+        }
+        select {
+          width: 10em;
+        }
+        .box {
+          width: 20em;
+        }
+        input:focus {
+          width: 15em;
+        }
+      }
+      .c1{
+        cursor: pointer;
+      }
+      .oib {
+        height: 10px;
+        width: 10px;
+        border-radius: 50%;
+        /* background-color: rgb(0, 0, 0); */
+        position: absolute;
+        transform: translate(-50%, -50%);
+      }
+      .trail {
+        height: 10px;
+        width: 10px;
+        box-shadow: 0 0 50px white,0 0 10px ;
+        position: absolute;
+        /* border-radius: 100%; */
+        animation: anime 1s linear forwards;
+        z-index: -9;
+      }
+      @keyframes anime {
+        from {
+          transform: scale(2);
+          background-color: red;
+        }
+        to {
+          transform: scale(0.5);
+          background-color: blue;
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="oib"></div>
+    <div class="proj">
+      <div class="box">
+        <label>CURRNCY CONVERTER</label>
+        <div class="input">
+          <span>Enter Amount</span>
+          <input class="imp" type="text" placeholder="Amount" />
+        </div>
+        <!-- <div class="flags">
+        <img class="c1" src="" alt="" />
+        <img class="c2" src="" alt="" />
+      </div> -->
+        <div class="inputs2">
+          <div class="se">
+            <select class="from"></select>
+          </div>
+          <div class="mid">
+            <img
+              class="c1"
+              src="https://cdn-icons-png.flaticon.com/512/17663/17663969.png"
+              alt=""
+            />
+          </div>
+
+          <div class="se">
+            <select class="to"></select>
+          </div>
+        </div>
+        <div class="convert">
+          <button>CONVERT</button>
+        </div>
+        <div class="ans"></div>
+      </div>
+    </div>
+    <script>
+      let api = "https://open.er-api.com/v6/latest/USD";
+      const countryList = {
+        AED: "AE",
+        AFN: "AF",
+        XCD: "AG",
+        ALL: "AL",
+        AMD: "AM",
+        ANG: "AN",
+        AOA: "AO",
+        AQD: "AQ",
+        ARS: "AR",
+        AUD: "AU",
+        AZN: "AZ",
+        BAM: "BA",
+        BBD: "BB",
+        BDT: "BD",
+        XOF: "BE",
+        BGN: "BG",
+        BHD: "BH",
+        BIF: "BI",
+        BMD: "BM",
+        BND: "BN",
+        BOB: "BO",
+        BRL: "BR",
+        BSD: "BS",
+        NOK: "BV",
+        BWP: "BW",
+        BYR: "BY",
+        BZD: "BZ",
+        CAD: "CA",
+        CDF: "CD",
+        XAF: "CF",
+        CHF: "CH",
+        CLP: "CL",
+        CNY: "CN",
+        COP: "CO",
+        CRC: "CR",
+        CUP: "CU",
+        CVE: "CV",
+        CYP: "CY",
+        CZK: "CZ",
+        DJF: "DJ",
+        DKK: "DK",
+        DOP: "DO",
+        DZD: "DZ",
+        ECS: "EC",
+        EEK: "EE",
+        EGP: "EG",
+        ETB: "ET",
+        EUR: "FR",
+        FJD: "FJ",
+        FKP: "FK",
+        GBP: "GB",
+        GEL: "GE",
+        GGP: "GG",
+        GHS: "GH",
+        GIP: "GI",
+        GMD: "GM",
+        GNF: "GN",
+        GTQ: "GT",
+        GYD: "GY",
+        HKD: "HK",
+        HNL: "HN",
+        HRK: "HR",
+        HTG: "HT",
+        HUF: "HU",
+        IDR: "ID",
+        ILS: "IL",
+        INR: "IN",
+        IQD: "IQ",
+        IRR: "IR",
+        ISK: "IS",
+        JMD: "JM",
+        JOD: "JO",
+        JPY: "JP",
+        KES: "KE",
+        KGS: "KG",
+        KHR: "KH",
+        KMF: "KM",
+        KPW: "KP",
+        KRW: "KR",
+        KWD: "KW",
+        KYD: "KY",
+        KZT: "KZ",
+        LAK: "LA",
+        LBP: "LB",
+        LKR: "LK",
+        LRD: "LR",
+        LSL: "LS",
+        LTL: "LT",
+        LVL: "LV",
+        LYD: "LY",
+        MAD: "MA",
+        MDL: "MD",
+        MGA: "MG",
+        MKD: "MK",
+        MMK: "MM",
+        MNT: "MN",
+        MOP: "MO",
+        MRO: "MR",
+        MTL: "MT",
+        MUR: "MU",
+        MVR: "MV",
+        MWK: "MW",
+        MXN: "MX",
+        MYR: "MY",
+        MZN: "MZ",
+        NAD: "NA",
+        XPF: "NC",
+        NGN: "NG",
+        NIO: "NI",
+        NPR: "NP",
+        NZD: "NZ",
+        OMR: "OM",
+        PAB: "PA",
+        PEN: "PE",
+        PGK: "PG",
+        PHP: "PH",
+        PKR: "PK",
+        PLN: "PL",
+        PYG: "PY",
+        QAR: "QA",
+        RON: "RO",
+        RSD: "RS",
+        RUB: "RU",
+        RWF: "RW",
+        SAR: "SA",
+        SBD: "SB",
+        SCR: "SC",
+        SDG: "SD",
+        SEK: "SE",
+        SGD: "SG",
+        SKK: "SK",
+        SLL: "SL",
+        SOS: "SO",
+        SRD: "SR",
+        STD: "ST",
+        SVC: "SV",
+        SYP: "SY",
+        SZL: "SZ",
+        THB: "TH",
+        TJS: "TJ",
+        TMT: "TM",
+        TND: "TN",
+        TOP: "TO",
+        TRY: "TR",
+        TTD: "TT",
+        TWD: "TW",
+        TZS: "TZ",
+        UAH: "UA",
+        UGX: "UG",
+        USD: "US",
+        UYU: "UY",
+        UZS: "UZ",
+        VEF: "VE",
+        VND: "VN",
+        VUV: "VU",
+        YER: "YE",
+        ZAR: "ZA",
+        ZMK: "ZM",
+        ZWD: "ZW",
+      };
+      let from = document.getElementsByClassName("from")[0];
+      let to = document.getElementsByClassName("to")[0];
+      async function CODEAPI() {
+        let a = await fetch(codeapi);
+        let b = await a.json();
+        console.log(b);
+      }
+      
+      //ADDING ALL the countriese
+      async function country() {
+        let rawdata = await fetch(api);
+        let data = await rawdata.json();
+        let final = data.rates;
+        for (let i in final) {
+          let cnames = document.createElement("option");
+          cnames.innerHTML = i;
+          cnames.value = i;
+          from.appendChild(cnames);
+          let cnames2 = document.createElement("option");
+          cnames2.innerHTML = i;
+          cnames2.value = i;
+          to.appendChild(cnames2);
+        }
+      }
+      country();
+      let val = "";
+      let div = document.querySelector(".imp");
+      function Value() {
+        val = div.value;
+        return val;
+      }
+      document
+        .querySelector(".convert button")
+        .addEventListener("click", async () => {
+          let fromC = from.value;
+          let toC = to.value;
+          let imput = parseFloat(Value());
+          let fns = document.querySelector(".ans");
+          if (!imput || isNaN(imput) || imput < 0) {
+            fns.innerHTML = "Invalid";
+            return;
+          } else {
+            let rawdata = await fetch(api);
+            let data = await rawdata.json();
+            let final = data.rates;
+            let answer = imput * (final[toC] / final[fromC]);
+            fns.innerHTML = `${imput} ${fromC} = ${answer.toFixed(2)}  ${toC}`;
+          }
+        });
+        function swap(){
+          const btn=document.querySelector(".c1");
+          btn.addEventListener("click",()=>{
+             let temp=to.value;
+             to.value=from.value;
+             from.value=temp;
+          });
+        }
+        swap();
+        let a = document.querySelector(".oib").style;
+      let d = true;
+      function gan() {
+        document.addEventListener("mousemove", (e) => {
+          if (d) {
+            a.top = e.clientY + "px";
+            a.left = e.clientX + "px";
+            const dot = document.createElement("div");
+            dot.className = "trail";
+            dot.style.top = e.clientY + "px";
+            dot.style.left = e.clientX + "px";
+            document.body.appendChild(dot);
+          }
+          requestAnimationFrame(animate);
+
+        });
+      }
+      document.addEventListener("click", (e) => {
+        a.top = e.clientY + "px";
+        a.left = e.clientX + "px";
+        d=!d;
+      });
+      gan();
+    </script>
+  </body>
+</html>

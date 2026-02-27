@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        height: 100vh;
+        background-image: url("https://img.freepik.com/free-photo/3d-rendering-hexagonal-texture-background_23-2150796421.jpg?semt=ais_incoming&w=740&q=80");
+        background-repeat: no-repeat;
+        background-size: cover;
+        padding: 50px;
+        background-color: grey;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .box {
+        height: 600px;
+        /* 1 */
+        border-radius: 10px;
+        width: 400px;
+        background: linear-gradient(rgb(5, 5, 83), rgb(89, 9, 89));
+        padding: 10px;
+        /* animation: 3s infinite linear alternate-reverse change; */
+        position: relative;
+      }
+      @property --c {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: false;
+      }
+      @keyframes anime {
+        from {
+          --c: 0deg;
+        }
+        to {
+          --c: 360deg;
+        }
+      }
+      @keyframes color {
+        0% {
+          --color: red;
+        }
+        50% {
+          --color: rgb(0, 255, 26);
+        }
+        100% {
+          --color: rgb(0, 255, 255);
+        }
+      }
+      .box::before {
+        filter: blur(5px);
+      }
+      .box::before,
+      .box::before {
+        position: absolute;
+        content: "";
+        width: 100%;
+        height: 100%;
+        background-image: conic-gradient(
+          from var(--c),
+          rgb(255, 255, 0),
+          rgb(0, 255, 0),
+          rgb(0, 0, 255),
+          red,
+          rgb(0, 217, 255)
+        );
+        animation: 3s anime infinite linear;
+        top: -10px;
+        left: -10px;
+        padding: 10px;
+        z-index: -1;
+      }
+      @keyframes anime {
+        from {
+          --c: 0deg;
+        }
+        to {
+          --c: 360deg;
+        }
+      }
+      @keyframes change {
+        0% {
+          box-shadow: 0 0 50px red;
+        }
+        25% {
+          box-shadow: 0 0 50px rgb(0, 0, 255);
+        }
+        50% {
+          box-shadow: 0 0 50px rgb(0, 255, 0);
+        }
+        100% {
+          box-shadow: 0 0 50px rgb(255, 0, 255);
+        }
+      }
+      .ans {
+        height: 100px;
+        color: white;
+        border: 5px solid rgb(255, 255, 255);
+        width: 400px;
+        background: linear-gradient(rgb(91, 26, 97), rgb(62, 102, 148));
+        border-radius: 20px;
+        font-size: 50px;
+        box-shadow: 0 0 10px black;
+        padding-left: 10px;
+        font-weight: bolder;
+        word-break: break-all;
+        overflow-y: scroll;
+      }
+      .display {
+        display: flex;
+        justify-content: center;
+      }
+
+      .number {
+        box-shadow: 0 0 10px rgb(0, 0, 0);
+        height: 80px;
+        border: 5px solid rgb(255, 255, 255);
+        color: white;
+        font-weight: bolder;
+        width: 80px;
+        background: linear-gradient(
+          to bottom right,
+          rgb(57, 0, 230),
+          rgb(255, 0, 30)
+        );
+        font-size: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        transition: all 0.1s ease-in-out;
+      }
+      .number:hover {
+        box-shadow: 0 0 30px rgb(255, 255, 255);
+        transform: scale(1.05);
+      }
+      .A {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 40px;
+        gap: 10px;
+      }
+
+      span {
+        display: flex;
+        justify-content: center;
+        color: white;
+        padding: 10px;
+        font-size: 30px;
+        font-weight: bolder;
+      }
+    </style>
+  </head>
+  <body>
+    <audio class="ply" src="/clickk.mp3"></audio>
+    <div class="box">
+      <span>CALCULATOR</span>
+      <div class="display">
+        <div class="ans"></div>
+      </div>
+      <div class="A">
+        <div class="number">1</div>
+        <div class="number">2</div>
+        <div class="number">3</div>
+        <div class="number sign">+</div>
+        <div class="number">4</div>
+        <div class="number">5</div>
+        <div class="number">6</div>
+        <div class="number sign">-</div>
+        <div class="number">7</div>
+        <div class="number">8</div>
+        <div class="number">9</div>
+        <div class="number sign">*</div>
+        <div class="number">clr</div>
+        <div class="number">0</div>
+        <div class="number sign">=</div>
+        <div class="number sign">/</div>
+      </div>
+    </div>
+  </body>
+</html>
+<script>
+  const body = document.body;
+  let str = "";
+  let result = 0;
+  let ply = document.querySelector(".ply");
+  let btn = document.querySelectorAll(".number").forEach((i) => {
+    i.addEventListener("click", () => {
+      ply.play();
+      let html = i.innerHTML;
+      if (html != "=") {
+        str += html;
+        document.querySelector(".ans").innerHTML = str;
+      }
+      if (html == "clr") {
+        str = "";
+        document.querySelector(".ans").innerHTML = str;
+      }
+      if (html == "=") {
+        result = eval(str);
+        document.querySelector(".ans").innerHTML = result;
+        str = result;
+      }
+    });
+  });
+</script>

@@ -1,0 +1,300 @@
+body{
+   background-color: black;
+}
+*{
+   padding: 0;
+   margin: 0;  
+   font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   
+}
+.main{
+   
+   background-position: center center;
+   background-repeat: no-repeat;
+   background-size: max(1500px,100vw);
+   position:relative;
+   background-image: url("https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/f562aaf4-5dbb-4603-a32b-6ef6c2230136/dh0w8qv-9d8ee6b2-b41a-4681-ab9b-8a227560dc75.jpg/v1/fill/w_1280,h_720,q_75,strp/the_netflix_login_background__canada__2024___by_logofeveryt_dh0w8qv-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzIwIiwicGF0aCI6IlwvZlwvZjU2MmFhZjQtNWRiYi00NjAzLWEzMmItNmVmNmMyMjMwMTM2XC9kaDB3OHF2LTlkOGVlNmIyLWI0MWEtNDY4MS1hYjliLThhMjI3NTYwZGM3NS5qcGciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.LOYKSxIDqfPwWHR0SSJ-ugGQ6bECF0yO6Cmc0F26CQs");
+   height: 100vh;
+   position:relative;
+   top:0;
+}
+.main .box{
+   background-color: black;
+   position: absolute;
+   top: 0;
+   height:100vh;
+   width: 100%;
+   opacity: 0.85;
+}
+.H3{
+   margin-top: 20px;
+   margin-bottom: 10px;
+}
+.H2{
+   font-weight: 900;
+   font-size: 1.5em;
+}
+.H1{
+   font-weight: 900;
+   font-size:  70px;
+}
+.line{
+   background:linear-gradient(to right,rgb(255, 0, 255),rgb(255, 0, 0),rgb(255, 0, 255));
+   height: 5px;
+  
+}
+.mail{
+   display: flex;
+}
+button{
+   
+   border: transparent;
+}
+nav{
+   width:80vw;
+   display: flex;
+   margin: auto;
+   padding: 20px;
+   justify-content: space-between;
+}
+nav img{
+   filter: contrast(900) ;
+   position: relative;
+   z-index: 1;
+}
+.flex{
+   z-index: 1;
+}
+.lines{
+   height: 70%;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   text-align: center;
+   align-items: center;
+   position: relative;
+   z-index: 1;
+   color:white;
+}
+.B1{
+   background-color: transparent;
+   border: 2px solid rgb(92, 92, 92);
+   color: rgb(255, 255, 255);
+   padding: 7px 30px ;
+   border-radius:5px ;
+   font-size: 15px;
+   font-weight: bold;
+}
+.B2{
+   background-color: red;
+   color:white;
+   border: 2px solid red;
+   padding: 7px 20px;
+   border-radius: 5px;
+   font-size: 15px;
+   font-weight: bold;
+   margin-left: 10px;
+}
+select option{
+   color: black;
+}
+.mail input{
+   background-color: transparent;
+   border: 3px solid rgb(106, 106, 106);
+   width: 25vw;
+   border-radius: 5px;
+   color: white;
+   font-size: 20px;
+   padding: 20px;
+}
+.mail button{
+   padding: 10px 30px;
+   background-color: red;
+   border-radius: 5px;
+   font-size: 20px;
+   padding-inline: 20px;
+   color: white;
+   font-weight: bold;
+}
+.mail{
+   display: flex;
+   gap: 10px;
+}
+.plates{
+   display: flex;
+   justify-content: center;
+   border-radius: 100px;
+   gap: 70px;
+   
+}.plates img{
+   width: 12vw;
+   border-radius: 10px;
+}
+h1{
+   color:white;
+   padding: 50px;
+   margin-left: 8vw;
+   font-weight: 500;
+   padding-bottom: 20px;
+}
+.N1{
+   position: relative;
+   transition: 0.3s ease;
+}
+.N1 span{
+   color: white;
+   font-size: 130px;
+   position: absolute;
+   bottom:0;
+   -webkit-text-stroke: 2px rgb(255, 255, 255); /* 1px black stroke */
+   color: rgb(0, 0, 0);
+   transform: scaleX(1);
+   font-weight: 700;
+   left: -30px;
+}
+.N1:hover{
+   transform: scale(1.05);
+}
+.content{
+   display: flex;
+   width: 16vw;
+   height: 15vw;
+   background-color: white;
+   flex-direction:column;
+   color:white;
+   border-radius: 15px;
+   padding: 20px;
+   
+   background: linear-gradient(to bottom right,rgb(30, 30, 93),rgb(49, 5, 49));
+}
+.content h2{
+   padding-top:10px;
+   font-size: 35px;
+   padding-bottom:20px
+}
+.content span:last-child{
+   font-size: 18px;
+   color:rgb(205, 205, 205);
+   font-weight: 500;
+}
+.plates2{
+   display: flex;
+   gap: 30px;
+   flex-direction: row;justify-content: center;
+  
+}
+.faq button{
+   background-color: rgb(44, 44, 44);
+   color:white;
+   font-size: 30px;
+   width: 80%;
+   text-align: start;
+   padding: 30px;
+}
+.faq{
+   display: flex;
+   gap: 10px;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+}
+.plates2 .content:hover{
+   transform: scale(1.05);
+}
+.content{
+    transition: all 0.3s ease-in-out;
+}.faq button:hover{
+   background-color: rgb(68, 68, 68);
+}
+h3{
+   color: white;
+   padding: 20px;
+   text-align: center;
+   margin-top:50px;
+   margin-bottom: 20px;
+}
+.bottombutton{
+   display: flex;
+   justify-content: center;
+   margin: auto;
+   gap: 10px;
+}
+.bottombutton input{
+   background-color: transparent;
+   border: 3px solid rgb(106, 106, 106);
+   width: 25vw;
+   border-radius: 5px;
+   color: white;
+   font-size: 20px;
+   padding: 16px;
+   padding-left: 50px;
+   padding: 20px;
+   
+   
+}.bottombutton button{
+   padding: 10px 30px;
+   background-color: rgb(255, 0, 0);
+   border-radius: 5px;
+   color: white;
+   font-weight: bold;
+   font-size: 30px;
+   }
+.H3{
+   font-size:20px;
+   margin-bottom:30px;
+   margin-top:20px;
+}
+.lines{
+   margin-top:30px;
+}
+.FOOTER{
+   padding-top:60px;
+   display:flex;
+   justify-content: center;
+   gap: 15%;
+
+   font-size:20px;
+}.FOOTER ul li a{
+   color:rgb(165, 165, 165);
+}
+.FOOTER ul li{
+   padding-bottom:10px;
+}
+#A1 {
+   padding-top:10vh;
+   padding-left: 10vw;   
+   display: flex;
+   gap: 4px;
+   font-size:20px;
+   color:rgb(169, 169, 169);
+}#A1 a{
+   color:rgb(164, 164, 164);
+}
+.endbutton select{
+   background-color: transparent;
+   border: 2px solid rgb(92, 92, 92);
+   color: rgb(255, 255, 255);
+   padding: 7px 30px ;
+   border-radius:5px ;
+   font-size: 20px;
+   font-weight: bold;
+   
+}.endbutton{
+   padding: 7vh 20vh;
+}.last{
+   height: 30vh;
+   color:grey;
+   display:flex;
+   flex-direction: column;
+   padding-left: 20vh;
+}
+.last span{
+   font-size: 15px;
+   padding: 15px;
+}
+.last span:first-child{
+   font-size: 20px;
+}
+.last a{
+   color: rgb(0, 128, 255);
+}
